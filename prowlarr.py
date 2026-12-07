@@ -8,7 +8,7 @@
 
 import json
 import os
-from urllib.parse import urlencode, unquote
+from urllib.parse import urlencode, unquote, quote
 from urllib import request as urllib_request
 from http.cookiejar import CookieJar
 
@@ -57,7 +57,7 @@ class prowlarr(object):
     supported_categories = {
         'all': None,
         'anime': 5070,
-        'books': 8000,
+        'books': 7000,
         'games': "1000&categories=4000",
         'movies': 2000,
         'music': 3000,
@@ -118,6 +118,8 @@ class prowlarr(object):
                 res['link'] = str(result.get('downloadUrl'))
             elif 'magnetUrl' in result:
                 res['link'] = str(result.get('magnetUrl'))
+            elif result.get('infoHash'):
+                res['link'] = 'magnet:?xt=urn:btih:' + str(result.get('infoHash')) + '&dn=' + quote(title or '')
             else:
                 res['link'] = "no link to downlaod"
 
