@@ -160,7 +160,7 @@ class prowlarr(object):
             response = opener.open(query).read().decode('utf-8')
         except urllib_request.HTTPError as e:
             # if the page returns a magnet redirect, used in download_torrent
-            if e.code == 302:
+            if e.code in (301, 302, 303, 307, 308):
                 response = e.url
         except Exception:
             pass
